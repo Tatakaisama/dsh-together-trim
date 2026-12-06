@@ -1,0 +1,22 @@
+# Default companion patch applied when dsh-together-trim is loaded as a DSH bundle.
+- id: dsh-harness-together
+  name: dsh-harness-together
+  config:
+    lightweightSessionReferences: false
+    handoff:
+      mode: minimal
+      injectUnifiedSkill: false
+      injectNotesSkill: false
+
+- insert:
+    - id: dsh-together-trim
+      name: dsh-together-trim
+      config:
+        keepBuiltInTools:
+          - dsh_open_file
+        stripSharedTools:
+          - dsh_tool_get_team_member_template
+          - dsh_tool_manage_team_member_template
+          - dsh_tool_interrupt_team_member
+        stripUnifiedPrompt: true
+        cleanManagedSkills: true

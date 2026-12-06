@@ -1,0 +1,32 @@
+{
+  "name": "dsh-together-trim",
+  "version": "0.1.0",
+  "description": "Zero-patch companion plugin for dsh-harness-together: trims unused MCP tools, hardcoded team tools, unified prompts, and managed skills at runtime.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh-harness-together"
+  ],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
