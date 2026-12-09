@@ -12,11 +12,21 @@
     - id: dsh-together-trim
       name: dsh-together-trim
       config:
-        keepBuiltInTools:
-          - dsh_open_file
-        stripSharedTools:
-          - dsh_tool_get_team_member_template
-          - dsh_tool_manage_team_member_template
-          - dsh_tool_interrupt_team_member
+        # Remove all 11 built-in MCP tools (including dsh_open_file) while keeping the MCP bridge
+        # alive so shared-tools.json still serves dsh_tool_present, dsh_tool_exit_plan_mode,
+        # and user-enabled settings.json sharedTools (remoteMcp / remote_* stays untouched).
+        keepBuiltInTools: []
+        keepSharedMcpBridge: true
+        onlySettingsSharedTools: true
+        keepSharedTools:
+          - dsh_tool_present
+          - dsh_tool_exit_plan_mode
+        # Strip only non-toggleable hardcoded prompts (unifiedPrompt, built-in read-only
+        # COLLABORATION_SYSTEM_PROMPT, host guidance); user-toggleable prompts
+        # (systemPromptAppend, harnessSystemPrompts, dshPromptSections) are preserved.
         stripUnifiedPrompt: true
+        stripCollaborationPrompt: true
+        stripHostGuidance: true
+        stripNativeTogetherTools: true
         cleanManagedSkills: true
+        stripManagedMemorySkills: true

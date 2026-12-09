@@ -1,7 +1,7 @@
 {
   "name": "dsh-together-trim",
-  "version": "0.1.0",
-  "description": "Zero-patch companion plugin for dsh-harness-together: trims unused MCP tools, hardcoded team tools, unified prompts, and managed skills at runtime.",
+  "version": "0.2.0",
+  "description": "Zero-patch companion plugin for dsh-harness-together: trims built-in MCP tools, non-allowlisted shared tools, non-toggleable prompts, native Together tools, and managed skills while keeping user-enabled sharedTools, present, exit_plan_mode, remoteMcp, and toggleable prompts.",
   "type": "module",
   "license": "MIT",
   "keywords": [
